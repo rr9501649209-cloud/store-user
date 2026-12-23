@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show</title>
+    <style>
+        table{
+            width: 80% ;
+            margin: auto;
+        }
+        table , tr , td ,th{
+            border:  1px solid black ;
+        }
+        td{
+            padding: 2px ;
+            text-align:  center ;
+        }
+        tr:hover {
+            background-color: rgb(204, 214, 214);
+            cursor: pointer;
+        }
+        button{
+            width: 100% ;
+        }
+        h1{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>ALL USERS </h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>UserName</th>
+            <th>EditUser</th>
+            <th>DeleteUser</th>
+        </tr>
+
+   <% for(user of arr){ %>
+        <tr>
+            <td>
+                 <%=user.id %> 
+            </td>
+            <td>
+                 <%= user.email %>
+            </td>
+            <td>
+                <%= user.username %>
+            </td>
+            <td>
+                <form action="/user/<%=user.id %>/edit" method="get">
+                    <button type="submit">Edit</button>
+                </form>
+            </td>
+            <td>
+                <form action="/user/<%=user.id %>/delete" method="get">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+   <% } %>
+   </table>
+</body>
+</html>

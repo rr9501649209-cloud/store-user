@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+    <style>
+        h1{
+            text-align: center ;
+        }
+    </style>
+</head>
+<body>
+    <h1>
+        Editing User: <%= user.id %>
+    </h1>
+    <form method="post"  action="/user/<%= user.id %>?_method=patch" >
+          <label for="userName">UserName: </label>
+          <input type="text"  value="<%= user.username %>" name="userName">
+          <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

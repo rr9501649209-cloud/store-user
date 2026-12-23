@@ -1,0 +1,9 @@
+GET / --> for getting the count of all the user of the database 
+Get /user --> to get the data except the password from all the user 
+Get /user/:id --> to ge the particular user 
+
+post  /user --> to add the new user 
+
+patch  /user/:id --> to update the particular username with the help of their id (password and email cannot be edited)
+
+delete  /user/:id --> (before deleting add the check to enter the password and match if password entered by the user matched then delete )             delete the particular user from the database 
